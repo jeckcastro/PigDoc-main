@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PigDoc - AI-Powered Pig Disease Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .drag-area {
+            border: 2px dashed #4a5568;
+            transition: all 0.3s ease;
+        }
+        .drag-area.active {
+            border-color: #4299e1;
+            background-color: #ebf8ff;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">PigDoc</h1>
+            <p class="text-xl text-gray-600">AI-Powered Pig Disease Detection System</p>
+        </header>
+
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded">
+                <p class="text-blue-700 font-semibold">⚠️ Please ensure the image contains a pig</p>
+                <p class="text-blue-600 text-sm">The detection system will only work with images of pigs. Non-pig images will be rejected.</p>
+            </div>
+            
+            <div class="drag-area cursor-pointer flex flex-col items-center justify-center p-8 rounded-lg mb-6" id="drop-zone">
+                <svg class="w-16 h-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-lg text-gray-600 mb-2">Drag & Drop an image or</p>
+                <button class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors" id="browse-button">
+                    Browse Files
+                </button>
+                <input type="file" hidden id="file-input" accept="image/*">
+            </div>
+
+            <div id="preview" class="hidden">
+                <img id="preview-image" class="max-w-full h-auto rounded-lg mb-4" src="" alt="Preview">
+                <div class="flex justify-between items-center mb-4">
+                    <button class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors" id="remove-button">
+                        Remove Image
+                    </button>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600 transition-colors" id="analyze-button">
+                        Analyze Image
+                    </button>
+                </div>
+            </div>
+
+            <div id="result" class="hidden">
+                <div class="border-t pt-4 mt-4">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Analysis Result</h3>
+                    <div class="bg-gray-50 p-4 rounded-lg space-y-3">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Detected Condition:</p>
+                            <p class="text-lg font-semibold text-blue-600" id="disease-result"></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Confidence Level:</p>
+                            <p class="text-lg font-semibold text-green-600" id="confidence-result"></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Health Status:</p>
+                            <div id="status-badge" class="inline-block px-4 py-2 rounded-full font-semibold text-white"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="hidden">
+                <div class="border-t pt-4 mt-4 bg-red-50 border-red-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-red-600 mb-2">⚠️ Error</h3>
+                    <p id="error-message" class="text-red-700"></p>
+                </div>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="flex items-center justify-center py-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+                    <span class="ml-2 text-gray-600">Analyzing image...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const browseButton = document.getElementById('browse-button');
+        const previewContainer = document.getElementById('preview');
+        const previewImage = document.getElementById('preview-image');
+        const removeButton = document.getElementById('remove-button');
+        const analyzeButton = document.getElementById('analyze-button');
+        const resultContainer = document.getElementById('result');
+        const errorContainer = document.getElementById('error');
+        const errorMessage = document.getElementById('error-message');
+        const diseaseResult = document.getElementById('disease-result');
+        const confidenceResult = document.getElementById('confidence-result');
+        const statusBadge = document.getElementById('status-badge');
+        const loadingContainer = document.getElementById('loading');
+
+        // Handle drag and drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.add('active');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.remove('active');
+            });
+        });
+
+        dropZone.addEventListener('drop', handleDrop);
+        browseButton.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFiles);
+        removeButton.addEventListener('click', removeImage);
+        analyzeButton.addEventListener('click', analyzeImage);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files } });
+        }
+
+        function handleFiles(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewContainer.classList.remove('hidden');
+                    resultContainer.classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeImage() {
+            previewContainer.classList.add('hidden');
+            resultContainer.classList.add('hidden');
+            fileInput.value = '';
+        }
+
+        async function analyzeImage() {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            loadingContainer.classList.remove('hidden');
+            analyzeButton.disabled = true;
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (result.error) {
+                    errorMessage.textContent = result.error;
+                    errorContainer.classList.remove('hidden');
+                    resultContainer.classList.add('hidden');
+                } else if (result.success) {
+                    diseaseResult.textContent = result.disease;
+                    confidenceResult.textContent = `${result.confidence_percentage}%`;
+                    
+                    // Set status badge with appropriate color
+                    statusBadge.textContent = result.status;
+                    statusBadge.className = 'inline-block px-4 py-2 rounded-full font-semibold text-white';
+                    
+                    if (result.status === 'Healthy' || result.status === 'Good') {
+                        statusBadge.classList.add('bg-green-500');
+                    } else if (result.status === 'Not Healthy') {
+                        statusBadge.classList.add('bg-yellow-500');
+                    } else if (result.status === 'Need to Cure') {
+                        statusBadge.classList.add('bg-red-500');
+                    }
+                    
+                    resultContainer.classList.remove('hidden');
+                    errorContainer.classList.add('hidden');
+                }
+            } catch (error) {
+                errorMessage.textContent = 'Error analyzing image. Please try again.';
+                errorContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+            } finally {
+                loadingContainer.classList.add('hidden');
+                analyzeButton.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html> 

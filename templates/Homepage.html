@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PigDoc - Pig Disease Information & Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .disease-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .disease-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .disease-card.swine-fever {
+            border-left-color: #dc2626;
+        }
+        .disease-card.pneumonia {
+            border-left-color: #f59e0b;
+        }
+        .disease-card.pork-cysticercosis {
+            border-left-color: #8b5cf6;
+        }
+        .disease-card.mange {
+            border-left-color: #06b6d4;
+        }
+        .disease-card.foot-mouth {
+            border-left-color: #10b981;
+        }
+        .disease-card.diarrhea {
+            border-left-color: #f97316;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-purple-600">PigDoc</div>
+            <div class="space-x-6">
+                <a href="#home" class="nav-link text-gray-700 font-semibold">Home</a>
+                <a href="#diseases" class="nav-link text-gray-700 font-semibold">Diseases</a>
+                <a href="#detection" class="nav-link text-gray-700 font-semibold">Detection</a>
+                <a href="#about" class="nav-link text-gray-700 font-semibold">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-4">Welcome to PigDoc</h1>
+            <p class="text-xl mb-8"> Pig Disease Detection & Information System</p>
+            <p class="text-lg mb-8 opacity-90">Identify and understand common pig diseases with advanced artificial intelligence technology</p>
+            <a href="#detection" class="inline-block bg-white text-purple-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors">
+                Start Detection
+            </a>
+        </div>
+    </section>
+
+    <!-- Diseases Section -->
+    <section id="diseases" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Common Pig Diseases</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Swine Fever -->
+                <div class="disease-card swine-fever bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-red-600 mb-3">Swine Fever</h3>
+                    <p class="text-gray-700 mb-4 font-semibold">Also known as: Hog Cholera</p>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <div>
+                            <p class="font-semibold text-gray-800">Symptoms:</p>
+                            <ul class="list-disc list-inside ml-2">
+                                <li>High fever (104-106°F)</li>
+                                <li>Loss of appetite</li>
+                                <li>Lethargy and weakness</li>
+                                <li>Purple discoloration of skin</li>
+                                <li>Diarrhea or constipation</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Transmission:</p>
+                            <p>Direct contact, contaminated feed, infected materials</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Prevention:</p>
+                            <p>Vaccination, good biosecurity, quarantine infected animals</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pneumonia -->
+                <div class="disease-card pneumonia bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-amber-600 mb-3">Pneumonia</h3>
+                    <p class="text-gray-700 mb-4 font-semibold">Also known as: Respiratory Disease</p>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <div>
+                            <p class="font-semibold text-gray-800">Symptoms:</p>
+                            <ul class="list-disc list-inside ml-2">
+                                <li>Persistent coughing</li>
+                                <li>Labored breathing</li>
+                                <li>Nasal discharge</li>
+                                <li>Loss of appetite</li>
+                                <li>Fever and lethargy</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Transmission:</p>
+                            <p>Airborne particles, poor ventilation, stress</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Prevention:</p>
+                            <p>Good ventilation, reduce stress, antibiotic treatment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pork Cysticercosis -->
+                <div class="disease-card pork-cysticercosis bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-3">Pork Cysticercosis</h3>
+                    <p class="text-gray-700 mb-4 font-semibold">Also known as: Measly Pork</p>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <div>
+                            <p class="font-semibold text-gray-800">Symptoms:</p>
+                            <ul class="list-disc list-inside ml-2">
+                                <li>Cysts in muscles and organs</li>
+                                <li>Often asymptomatic in pigs</li>
+                                <li>Visible white spots on meat</li>
+                                <li>Weight loss (in severe cases)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Transmission:</p>
+                            <p>Tapeworm eggs from infected human feces via contaminated water/food</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Prevention:</p>
+                            <p>Proper sanitation, cook meat thoroughly, worker hygiene</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mange -->
+                <div class="disease-card mange bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-cyan-600 mb-3">Mange</h3>
+                    <p class="text-gray-700 mb-4 font-semibold">Also known as: Scabies</p>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <div>
+                            <p class="font-semibold text-gray-800">Symptoms:</p>
+                            <ul class="list-disc list-inside ml-2">
+                                <li>Intense itching and scratching</li>
+                                <li>Hair loss and scabs</li>
+                                <li>Thickened, wrinkled skin</li>
+                                <li>Reduced weight gain</li>
+                                <li>Secondary skin infections</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Transmission:</p>
+                            <p>Direct contact with infected animals or contaminated bedding</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Prevention:</p>
+                            <p>Regular cleaning, treat infected animals, quarantine procedures</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foot and Mouth Disease -->
+                <div class="disease-card foot-mouth bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-green-600 mb-3">Foot & Mouth Disease</h3>
+                    <p class="text-gray-700 mb-4 font-semibold">Also known as: Hoof-and-Mouth Disease</p>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <div>
+                            <p class="font-semibold text-gray-800">Symptoms:</p>
+                            <ul class="list-disc list-inside ml-2">
+                                <li>Fever and lameness</li>
+                                <li>Blisters on hooves and mouth</li>
+                                <li>Excessive drooling</li>
+                                <li>Reduced feed intake</li>
+                                <li>Vesicles and erosions</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Transmission:</p>
+                            <p>Direct contact, contaminated feed/water, airborne particles</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Prevention:</p>
+                            <p>Vaccination, biosecurity, quarantine, cleaning and disinfection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diarrhea -->
+                <div class="disease-card diarrhea bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-orange-600 mb-3">Diarrhea</h3>
+                    <p class="text-gray-700 mb-4 font-semibold">Also known as: Scours</p>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <div>
+                            <p class="font-semibold text-gray-800">Symptoms:</p>
+                            <ul class="list-disc list-inside ml-2">
+                                <li>Watery feces</li>
+                                <li>Dehydration</li>
+                                <li>Weight loss</li>
+                                <li>Abdominal pain</li>
+                                <li>Lethargy</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Transmission:</p>
+                            <p>Poor sanitation, contaminated feed, bacterial/viral/parasitic agents</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Prevention:</p>
+                            <p>Clean environment, proper nutrition, electrolyte therapy, antibiotics if needed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detection Section -->
+    <section id="detection" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Pig Disease Detection</h2>
+            <div class="max-w-3xl mx-auto bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg shadow-lg p-8">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded">
+                    <p class="text-blue-700 font-semibold">⚠️ Important: Please ensure the image contains a pig</p>
+                    <p class="text-blue-600 text-sm">The detection system will only work with images of pigs. Non-pig images will be rejected for security and accuracy purposes.</p>
+                </div>
+                
+                <p class="text-lg text-gray-700 mb-6">
+                    Our advanced model can detect pig diseases from images with high accuracy. Simply upload a clear image of the affected area and get instant analysis.
+                </p>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start">
+                        <span class="text-2xl font-bold text-purple-600 mr-4">✓</span>
+                        <p class="text-gray-700"><strong>Real-time Analysis:</strong> Get results in seconds</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-2xl font-bold text-purple-600 mr-4">✓</span>
+                        <p class="text-gray-700"><strong>High Accuracy:</strong> Pig detection model</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-2xl font-bold text-purple-600 mr-4">✓</span>
+                        <p class="text-gray-700"><strong>Easy to Use:</strong> Drag and drop interface</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-2xl font-bold text-purple-600 mr-4">✓</span>
+                        <p class="text-gray-700"><strong>Reliable:</strong> Confidence scoring included</p>
+                    </div>
+                </div>
+                <a href="/index" class="inline-block bg-purple-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-purple-700 transition-colors">
+                    Go to Detection Tool
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">About PigDoc</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4">Our Mission</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        PigDoc aims to revolutionize pig health management through artificial intelligence. We provide farmers and veterinarians with rapid disease detection capabilities to ensure healthier herds and better farm management.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4">Technology</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Our system uses advanced deep learning models trained on thousands of pig disease images. The TensorFlow Lite model ensures fast, accurate detection with minimal resource requirements.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4">Features</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li>✓ Real-time image analysis</li>
+                        <li>✓ Multiple disease detection</li>
+                        <li>✓ Confidence scoring</li>
+                        <li>✓ User-friendly interface</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4">Use Cases</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li>✓ Farm health monitoring</li>
+                        <li>✓ Veterinary diagnosis aid</li>
+                        <li>✓ Disease outbreak detection</li>
+                        <li>✓ Educational tool</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">&copy; 2024 PigDoc - AI-Powered Pig Disease Detection System</p>
+            <p class="text-gray-400">Advancing agriculture through artificial intelligence</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.disease-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
